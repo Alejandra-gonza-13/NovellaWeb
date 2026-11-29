@@ -1,0 +1,102 @@
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<div class="container py-4">
+
+    <!-- Page title -->
+    <h2 style="color: #183E33; font-family: Georgia;">
+        Manage Users
+    </h2>
+
+    <p class="text-muted">
+        View customer information and orders.
+    </p>
+
+    <div class="card p-3" style="background-color: #F5F1E7;">
+
+        <!-- Search customers -->
+        <div class="mb-3">
+            <input type="text"
+                   id="searchUsers"
+                   class="form-control"
+                   placeholder="Search by customer email..." />
+        </div>
+
+        <!-- Customer statistics -->
+        <div class="row mb-4">
+
+            <div class="col-md-6 mb-2">
+                <div class="card p-3">
+                    <h6>Customers with Orders</h6>
+                    <h3 id="totalCustomers"
+                        style="color: #183E33;">
+                        0
+                    </h3>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+                <div class="card p-3">
+                    <h6>Customers with Paid Orders</h6>
+                    <h3 id="payingCustomers"
+                        style="color: #183E33;">
+                        0
+                    </h3>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Customers table -->
+        <div class="table-responsive">
+            <table class="table align-middle">
+
+                <thead>
+                    <tr style="color: #183E33;">
+                        <th>Customer Email</th>
+                        <th>Role</th>
+                        <th>Total Orders</th>
+                        <th>Recorded Spending</th>
+                    </tr>
+                </thead>
+
+                <tbody id="users-list">
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            Loading customers...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <p class="text-muted small mb-0">
+            This page currently shows customers identified
+            through their orders. It may not include all
+            registered Firebase Authentication users.
+        </p>
+
+    </div>
+
+    <!-- Firebase error message -->
+    <div id="users-error"
+         class="alert alert-danger d-none mt-3">
+    </div>
+
+    <!-- Back to Dashboard -->
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn mt-3"
+       style="background-color: #183E33; color: white;">
+        Back to Dashboard
+    </a>
+
+</div>
+
+@section Scripts {
+    <script type="module"
+            src="~/js/admin-users.js"
+            asp-append-version="true"></script>
+}

@@ -1,5 +1,3 @@
-@model NovellaWeb.Models.DashboardViewModel
-
 @{
     ViewData["Title"] = "Admin Dashboard";
 }
@@ -10,54 +8,56 @@
         Admin Dashboard
     </h1>
 
-    <p class="text-muted">Overview of your bookstore.</p>
+    <p class="text-muted">
+        Overview of your bookstore.
+    </p>
 
     <hr />
 
     <h2 style="color: #183E33;">Overview</h2>
 
+    <!-- Dashboard Statistics -->
     <div class="row g-3 mb-4">
 
         <div class="col-md-3">
             <div class="card p-3 h-100">
                 <h5 style="color: #183E33;">Total Revenue</h5>
-                <h3>$@Model.TotalRevenue.ToString("F2")</h3>
+                <h3 id="totalRevenue">$0.00</h3>
             </div>
         </div>
 
         <div class="col-md-3">
             <div class="card p-3 h-100">
                 <h5 style="color: #183E33;">Total Books</h5>
-                <h3>@Model.TotalBooks</h3>
+                <h3 id="totalBooks">0</h3>
             </div>
         </div>
 
         <div class="col-md-3">
             <div class="card p-3 h-100">
                 <h5 style="color: #183E33;">Total Orders</h5>
-                <h3>@Model.TotalOrders</h3>
+                <h3 id="totalOrders">0</h3>
             </div>
         </div>
 
         <div class="col-md-3">
             <div class="card p-3 h-100">
                 <h5 style="color: #183E33;">Total Customers</h5>
-                <h3>@Model.TotalCustomers</h3>
+                <h3 id="totalCustomers">0</h3>
+                <small class="text-muted">
+                    Customers with orders
+                </small>
             </div>
         </div>
 
     </div>
 
+    <!-- Monthly Sales -->
     <div class="card p-4 mb-4">
 
         <h3 style="color: #183E33;">Monthly Sales</h3>
 
-        @if (Model.MonthlySales.Count == 0)
-        {
-            <p>No sales yet.</p>
-        }
-        else
-        {
+        <div class="table-responsive">
             <table class="table align-middle">
 
                 <thead>
@@ -67,31 +67,25 @@
                     </tr>
                 </thead>
 
-                <tbody>
-                    @foreach (var sale in Model.MonthlySales)
-                    {
-                        <tr>
-                            <td>@sale.Month</td>
-                            <td>$@sale.Revenue.ToString("F2")</td>
-                        </tr>
-                    }
+                <tbody id="monthlySales">
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            Loading monthly sales...
+                        </td>
+                    </tr>
                 </tbody>
 
             </table>
-        }
+        </div>
 
     </div>
 
+    <!-- Best-selling Books -->
     <div class="card p-4 mb-4">
 
         <h3 style="color: #183E33;">Best-selling Books</h3>
 
-        @if (Model.BestSellingBooks.Count == 0)
-        {
-            <p>No purchases yet.</p>
-        }
-        else
-        {
+        <div class="table-responsive">
             <table class="table align-middle">
 
                 <thead>
@@ -101,21 +95,25 @@
                     </tr>
                 </thead>
 
-                <tbody>
-                    @foreach (var book in Model.BestSellingBooks)
-                    {
-                        <tr>
-                            <td>@book.Title</td>
-                            <td>@book.QuantitySold</td>
-                        </tr>
-                    }
+                <tbody id="bestSellingBooks">
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            Loading best-selling books...
+                        </td>
+                    </tr>
                 </tbody>
 
             </table>
-        }
+        </div>
 
     </div>
 
+    <!-- Firebase Error Message -->
+    <div id="dashboard-error"
+         class="alert alert-danger d-none mb-4">
+    </div>
+
+    <!-- Management -->
     <h2 style="color: #183E33;">Management</h2>
 
     <div class="row g-3">
@@ -161,11 +159,14 @@
 
                 <p>View customer information.</p>
 
-                <button class="btn"
-                        style="background-color: #BD964F;"
-                        disabled>
-                    Coming soon
-                </button>
+                
+                <a asp-controller="Users"
+                asp-action="Index"
+                class="btn"
+                style="background-color: #183E33; color: white;">
+                Manage Users
+                </a>
+
 
             </div>
         </div>
@@ -173,3 +174,9 @@
     </div>
 
 </div>
+
+@section Scripts {
+    <script type="module"
+            src="~/js/admin-dashboard.js"
+            asp-append-version="true"></script>
+}
