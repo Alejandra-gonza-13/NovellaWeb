@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Read Book";
+}
+
+<div class="container py-4"
+     id="book-reader"
+     data-book-id="@ViewBag.BookId">
+
+    <h2 id="reader-title"
+        style="color: #183E33; font-family: Georgia;">
+        Read Book
+    </h2>
+
+    <p id="reader-author" class="text-muted"></p>
+
+    <div class="card p-4"
+         style="background-color: #F5F1E7;">
+
+        <div id="reader-message" class="text-center py-4">
+            Checking your book access...
+        </div>
+
+        <div id="reader-content" class="d-none">
+            <!-- Protected PDF viewer will be integrated here -->
+        </div>
+
+    </div>
+
+    <a asp-controller="Library"
+       asp-action="Index"
+       class="btn mt-3"
+       style="background-color: #183E33; color: white;">
+        Back to My Library
+    </a>
+
+</div>
+
+@section Scripts {
+    <script type="module"
+            src="~/js/read-book.js"
+            asp-append-version="true"></script>
+}

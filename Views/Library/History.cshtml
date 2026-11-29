@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Purchase History";
+}
+
+<div class="container py-4">
+
+    <h2 style="color: #183E33; font-family: Georgia;">
+        Purchase History
+    </h2>
+
+    <p class="text-muted">
+        View your previous book purchases.
+    </p>
+
+    <div class="card p-3" style="background-color: #F5F1E7;">
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+
+                <thead>
+                    <tr style="color: #183E33;">
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+
+                <tbody id="purchase-history-list">
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            Loading your purchases...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <div id="purchase-history-error"
+         class="alert alert-danger d-none mt-3">
+    </div>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn mt-3"
+       style="background-color: #183E33; color: white;">
+        Back to Home
+    </a>
+
+</div>
+
+@section Scripts {
+    <script type="module"
+            src="~/js/purchase-history.js"
+            asp-append-version="true"></script>
+}
+
