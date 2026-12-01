@@ -1,11 +1,18 @@
 
 import { onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { auth, onAuthStateChanged, booksRef } from '/js/firebase.js';
+import { auth, onAuthStateChanged, booksRef } from '/js/firebase.js'
+
+const adminUIDs = ['wIj8z1GIXLWucY6rPIXcpBFk6Dz2', 'hLcpaNrsnQhB3dtrLm4gnMXDBVE2'];
 
 let allBooks = [];
 
 onAuthStateChanged(auth, function(user) {
     if(user) {
+                 // Admin goes to the dashboard, not to the customer home
+        if (adminUIDs.includes(user.uid)) {
+            window.location.href = '/Admin/Index';
+            return;
+        }
         document.getElementById('userEmail').textContent = "Welcome, " + (user.displayName || user.email);
         loadBooks();
     } else {
