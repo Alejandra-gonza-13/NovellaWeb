@@ -25,6 +25,7 @@ function loadBooks() {
                 allBooks.push(book);
             }
         });
+        showRecommended();
         showBooks();
     });
 }
@@ -62,4 +63,26 @@ function showBooks() {
 
 document.getElementById('searchInput').addEventListener('input', showBooks);
 document.getElementById('genreSelect').addEventListener('change', showBooks);
+
+// Show only the books marked as recommended
+function showRecommended() {
+    const grid = document.getElementById('recommendedGrid');
+    grid.innerHTML = '';
+
+    for (const book of allBooks) {
+        if (book.recommended === true) {
+            grid.innerHTML += `
+                <a class="book-card" href="/Books/Details/${book.id}">
+                    <img src="${book.coverUrl}" alt="${book.title}" />
+                    <h5>${book.title}</h5>
+                    <p>${book.author}</p>
+                    <p class="price">$${Number(book.price).toFixed(2)}</p>
+                </a>`;
+        }
+    }
+
+    if (grid.innerHTML === '') {
+        grid.innerHTML = '<p>No recommendations yet.</p>';
+    }
+}
 
