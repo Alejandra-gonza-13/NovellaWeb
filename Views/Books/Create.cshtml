@@ -54,11 +54,19 @@
     </div>
   
     <!-- Book Availability -->
+     <div class="mb-3 form-check">
+          <input asp-for="IsAvailable" class="form-check-input" />
+          <label asp-for="IsAvailable" class="form-check-label">
+              Available
+          </label>
+     </div>
+
+    <!-- Recommended Book -->
     <div class="mb-3 form-check">
-    <input asp-for="IsAvailable" class="form-check-input" />
-    <label asp-for="IsAvailable" class="form-check-label">
-        Available
-    </label>
+        <input asp-for="Recommended" class="form-check-input" />
+        <label asp-for="Recommended" class="form-check-label">
+            Recommended
+        </label>
     </div>
 
     <!-- Form Buttons -->
