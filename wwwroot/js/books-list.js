@@ -23,7 +23,7 @@ function buildRow(book, key) {
     field("title").textContent = book.title ?? "";
     field("author").textContent = book.author ?? "";
     field("genre").textContent = book.genre ?? "";
-    field("price").textContent = book.price ?? 0;
+    field("price").textContent = Number(book.price ?? 0).toFixed(2);
 
     // Display the book cover if available
     if (book.coverUrl) {
