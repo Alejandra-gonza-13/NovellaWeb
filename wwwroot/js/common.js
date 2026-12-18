@@ -33,7 +33,8 @@ export function readForm(form) {
         description: data.get("Description")?.trim() ?? "",
         genre: data.get("Genre")?.trim() ?? "",
         price: parseFloat(data.get("Price")),
-        isAvailable: data.get("IsAvailable") !== null,
+        isAvailable: form.querySelector("#IsAvailable").checked,
+        recommended: form.querySelector("#Recommended").checked,
         cover: cover && cover.size ? cover : null,
         pdf: pdf && pdf.size ? pdf : null
     };

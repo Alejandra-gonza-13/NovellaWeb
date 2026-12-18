@@ -11,5 +11,6 @@ namespace NovellaWeb.Models
         public string CoverUrl { get; set; } = "";
         public string FileUrl { get; set; } = "";
         public bool IsAvailable { get; set; } = true;
+        public bool Recommended { get; set; } = false;
     }
 }

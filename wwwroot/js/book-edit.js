@@ -20,7 +20,7 @@ get(bookRef(id)).then(snap => {
     form.elements["Description"].value = current.description ?? "";
     form.elements["Genre"].value = current.genre ?? "";
     form.elements["Price"].value = current.price ?? "";
-    form.elements["IsAvailable"].checked = current.isAvailable ?? false;
+    form.querySelector("#IsAvailable").checked = current.isAvailable ?? false;
 
     // Display the current book cover
     showImage(current.coverUrl);
@@ -55,7 +55,8 @@ form.addEventListener("submit", e => {
             genre: book.genre,
             price: book.price,
             coverUrl,
-            isAvailable: book.isAvailable
+            isAvailable: book.isAvailable,
+            recommended: book.recommended
         });
 
         // Delete the old cover only after the book is updated

@@ -47,6 +47,7 @@ form.addEventListener("submit", e => {
             price: book.price,
             coverUrl,
             isAvailable: book.isAvailable
+            recommended: book.recommended
         });
 
     }, "Book added!");
